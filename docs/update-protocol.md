@@ -373,6 +373,9 @@ def flash(img: bytes, dry_run=True):
   - macOS hidapi `write()` with a leading 0x00 maps to SetReport(Output, ID 0). This matches the official updater.
   - Linux hidraw sends via the interrupt OUT endpoint.
   - The bootloader has no SET_REPORT handler, so a control-pipe-only fallback would fail. This was not tested on Linux or Windows.
-- **AT32 variant:** units with PID **0x1049** use `AT.bin` (a different MCU and vector layout). This analysis covers only the STM32 bootloader. Refuse PID 0x1049.
+- **AT32 variant:** units with PID **0x1049** use `AT.bin` (a different MCU and vector layout: bootloader
+  0x0000-0x4FFF, staged copy 0x5000-0x9FFF, app at 0x0800A000). The tools now accept both variants
+  (`tools/mpk_variants.py`, [at32-variant.md](at32-variant.md)). This protocol analysis was done on the
+  STM32 bootloader; the AT32 bootloader's wire protocol is assumed identical (same updater, same packets).
 - **Button-to-GPIO mapping:** the bootloader key mask is `GPIOC[15:8] == 0xF6` (PC8 and PC11 low). The button names (BANK + PROG SELECT) come from the updater's own instructions in STM.xml. The app checks the same row at boot for 0xF3 and 0xF5 (other service modes: 0xF3 sets flag 0x200032B1 and alters startup, 0xF5 calls 0x0801115C; purpose not analysed).
 - **The checksum at 0x1FFFE** is the big-endian 16-bit byte sum of 0x00000-0x1FFFD (verified: 0xF38A). Only the host updater cares about it.

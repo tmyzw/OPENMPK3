@@ -4,7 +4,11 @@
 static const tusb_desc_device_t dev = {
     .bLength = sizeof(tusb_desc_device_t), .bDescriptorType = TUSB_DESC_DEVICE, .bcdUSB = 0x0200,
     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
-    .idVendor = 0x09E8, .idProduct = 0x0049, .bcdDevice = 0x0300,   /* Akai IDs kept; 3.00 = OPENMPK3 */
+    #if defined(OPENMPK3_AT32F415)
+    .idVendor = 0x09E8, .idProduct = 0x1049, .bcdDevice = 0x0300,
+#else
+    .idVendor = 0x09E8, .idProduct = 0x0049, .bcdDevice = 0x0300,
+#endif   /* Akai IDs kept; 3.00 = OPENMPK3 */
     .iManufacturer = 1, .iProduct = 2, .iSerialNumber = 3, .bNumConfigurations = 1 };
 uint8_t const *tud_descriptor_device_cb(void) { return (uint8_t const *)&dev; }
 

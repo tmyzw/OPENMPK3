@@ -25,3 +25,4 @@ Third-party code in firmware/lib/ keeps its own license:
   firmware/lib/tinyusb          MIT (see firmware/lib/tinyusb/LICENSE)
   firmware/lib/cmsis_device_f0  Apache-2.0 (see firmware/lib/cmsis_device_f0/LICENSE.md)
   firmware/lib/cmsis_core       Apache-2.0 (see firmware/lib/cmsis_core/LICENSE.txt)
+  firmware/lib/at32f415         Artery Technology BSP license (see copyright header in firmware/lib/at32f415/inc/*.h)

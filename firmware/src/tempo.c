@@ -2,7 +2,7 @@
 #include "tempo.h"
 #include "board.h"
 #include "settings.h"
-#include "stm32f0.h"
+#include "mcu.h"
 
 static uint32_t next_tick_q8;      /* next internal tick time, in 20 us ticks << 8 */
 static uint32_t last_ext_ms, ext_prev_ms, ext_period_x16 = 16 * 21;

@@ -1,12 +1,13 @@
 /* OPENMPK3 — settings in flash. Only ever erases/programs 0x0801E800 (inside our app region, see ld/app.ld). */
 #include "settings.h"
-#include "stm32f0.h"
+#include <stdint.h>
+#include "layout.h"
 #include "board.h"
 #include "flash.h"
 #include <string.h>
 #include <stddef.h>
 
-#define SETTINGS_ADDR  0x0801E800u
+#define SETTINGS_ADDR  SETTINGS_FLASH_ADDR
 #define SETTINGS_MAGIC 0x4B504D4Fu   /* "OMPK" */
 #define SETTINGS_VER   5
 

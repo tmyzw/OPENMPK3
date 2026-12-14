@@ -189,6 +189,9 @@
 #define OPT_MCU_CH32V20X         2220 ///< WCH CH32V20X
 #define OPT_MCU_CH32V103         2230 ///< WCH CH32V103
 
+// Artery (OPENMPK3 patch)
+#define OPT_MCU_AT32F415         3000  ///< Artery AT32F415
+
 // NXP LPC MCX
 #define OPT_MCU_MCXN9            2300  ///< NXP MCX N9 Series
 #define OPT_MCU_MCXA15           2301  ///< NXP MCX A15 Series

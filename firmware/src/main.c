@@ -1,5 +1,5 @@
 /* OPENMPK3 — main loop. */
-#include "stm32f0.h"
+#include "mcu.h"
 #include "tusb.h"
 #include "board.h"
 #include "inputs.h"

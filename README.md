@@ -94,8 +94,14 @@ The full list of controls is in the **[user manual](docs/MANUAL.md)**.
 ## Get started
 
 ### What you need
-- An **Akai MPK mini mk3** with USB product ID **0x0049**. That's most units. To check on macOS, open System
-  Information → USB → *MPK mini 3*. Units with ID 0x1049 use a different chip and are not supported yet.
+- An **Akai MPK mini mk3**. Two hardware variants exist and both are supported:
+  - USB product ID **0x0049** — STM32F070RB (most units)
+  - USB product ID **0x1049** — Artery AT32F415RBT7 (newer units)
+
+  To check on macOS, open System Information → USB → *MPK mini 3*. On Linux, `lsusb` shows `09e8:0049`
+  or `09e8:1049`. The flasher detects the variant on its own; see [docs/at32-variant.md](docs/at32-variant.md)
+  for the AT32 port (build target `make at32`, and the update protocol in
+  [docs/at32-update-protocol.md](docs/at32-update-protocol.md)).
 - A computer with **Python 3** and this repository (*Code → Download ZIP*, or `git clone`).
 
 ```bash
@@ -114,10 +120,12 @@ python3 tools/get_stock_firmware.py
 Download the latest **`openmpk3-vX.Y.bin`** from the [Releases page](../../releases/latest) and put it in the
 repository folder. No compiler needed.
 
-Or build it yourself (needs the ARM GCC toolchain):
+Or build it yourself (needs the ARM GCC toolchain — point `CROSS=` at it if it is not on `PATH`):
 
 ```bash
-cd firmware && make        # result: firmware/build/openmpk3_full.bin
+cd firmware
+make                       # STM32F070 variant (PID 0x0049) -> build/openmpk3_full.bin
+make at32                  # AT32F415 variant (PID 0x1049)   -> build_at32/openmpk3_full.bin
 ```
 
 ### 3. Put the keyboard in update mode
@@ -139,9 +147,13 @@ After about 40 seconds the keyboard restarts as **OPENMPK3**. Open the [manual](
 Enter update mode again (step 3), then flash Akai's file:
 
 ```bash
+# STM32F070 units (PID 0x0049)
 python3 tools/mpk_flash.py flash stock/MPKmini3_v1.26_STM32F070_pid0049.bin --write
+# AT32F415 units (PID 0x1049)
+python3 tools/mpk_flash.py flash stock/MPKmini3_v1.26_AT32F415_pid1049.bin --write
 ```
 
+The flasher refuses an image for the wrong variant, so the connected unit's own stock file is the safe choice.
 Akai's own updater app works too.
 
 ---
@@ -156,7 +168,8 @@ Akai's own updater app works too.
 - **Use at your own risk.** This is a community project, not supported by Akai. Opening the unit for the optional
   clock mod voids the warranty.
 
-Technical details are in [docs/update-protocol.md](docs/update-protocol.md).
+Technical details: [docs/update-protocol.md](docs/update-protocol.md) (STM32F070) and
+[docs/at32-update-protocol.md](docs/at32-update-protocol.md) (AT32F415).
 
 ---
 
@@ -233,7 +246,7 @@ python3 tools/mpk_debug.py probe   # spare chip pins
 
 ## Credits
 
-- [TinyUSB](https://github.com/hathach/tinyusb) (MIT), ST and ARM CMSIS headers (Apache-2.0).
+- [TinyUSB](https://github.com/hathach/tinyusb) (MIT), ST and ARM CMSIS headers (Apache-2.0), Artery AT32F415 BSP headers (Artery Technology BSP license).
 - Earlier community research that made this possible:
   - [MPKill8](https://github.com/jrold/MPKill8) (mk3 firmware notes)
   - [mpk3-settings](https://github.com/tsmetana/mpk3-settings) (mk3 SysEx)
@@ -242,7 +255,7 @@ python3 tools/mpk_debug.py probe   # spare chip pins
 ## License
 
 [MIT](LICENSE): free to use, change and share. Third-party code in `firmware/lib/` keeps its own license (TinyUSB:
-MIT; CMSIS: Apache-2.0).
+MIT; CMSIS: Apache-2.0; the Artery AT32F415 BSP in `firmware/lib/at32f415/` under Artery Technology's BSP license).
 
 ## Disclaimer
 
